@@ -308,6 +308,7 @@ def api_users():
 def reset():
     init_db()
     write_statements()
+    chatbot.reset_all_history()   # also wipe Nova's conversation memory
     session.clear()
     return redirect(url_for("index"))
 

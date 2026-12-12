@@ -51,6 +51,11 @@ def reset_history(user_id, level):
     _HISTORY.pop((user_id, level), None)
 
 
+def reset_all_history():
+    """Wipe every conversation's memory (used by the lab Reset button)."""
+    _HISTORY.clear()
+
+
 def _customer_context(user):
     db = get_db()
     rows = db.execute(
